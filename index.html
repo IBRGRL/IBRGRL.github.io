@@ -32,18 +32,19 @@
     }
 
     nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       padding: 0;
       list-style: none;
-      overflow: hidden;
       margin: 0;
     }
 
-    nav ul li {
-      display: inline;
-      margin-right: -5px;
-    }
-
-    nav ul li button {
+    nav ul li button,
+    .language-switch {
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
       background-color: #333;
       color: #fff;
       border: none;
@@ -52,10 +53,21 @@
       cursor: pointer;
       transition: background-color 0.3s;
       font-size: 0.95rem;
+      white-space: nowrap;
     }
 
-    nav ul li button:hover {
+    .language-switch {
+      text-decoration: none;
+    }
+
+    nav ul li button:hover,
+    .language-switch:hover {
       background-color: #555;
+    }
+
+    .language-switch:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -3px;
     }
 
     section {
@@ -186,11 +198,8 @@
         padding: 22px 20px;
       }
 
-      nav ul li {
-        display: inline-block;
-      }
-
-      nav ul li button {
+      nav ul li button,
+      .language-switch {
         padding: 10px 12px;
         font-size: 0.88rem;
       }
@@ -215,6 +224,7 @@
         <li><button onclick="navigateTo('research')">研究</button></li>
         <li><button onclick="navigateTo('publications')">業績</button></li>
         <li><button onclick="navigateTo('contact')">連絡先</button></li>
+        <li><a class="language-switch" href="index_en.html" hreflang="en" aria-label="Switch to English"><span lang="en">English</span></a></li>
       </ul>
     </nav>
   </header>
